@@ -1,0 +1,12 @@
+TRAIN,run=0,epoch=0,sh=1.0000,un=1.0000
+TEST,run=0,epoch=0,final=false,sh=0.5385,un=0.2963
+TRAIN,run=0,epoch=1,sh=1.0000,un=0.4286
+TEST,run=0,epoch=1,final=false,sh=0.7436,un=0.4074
+TRAIN,run=0,epoch=2,sh=NaN,un=0.7200
+TEST,run=0,epoch=2,final=false,sh=0.7436,un=0.5185
+TRAIN,run=0,epoch=3,sh=NaN,un=0.7800
+TEST,run=0,epoch=3,final=false,sh=0.6923,un=0.5556
+TRAIN,run=0,epoch=4,sh=NaN,un=0.7400
+TEST,run=0,epoch=4,final=false,sh=0.7179,un=0.5556
+TRAIN,run=0,epoch=5,sh=NaN,un=0.9400
+TEST,run=0,epoch=5,final=false,sh=0.7308,un=0.6667

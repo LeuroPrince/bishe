@@ -1,0 +1,85 @@
+--- a/simulation_1.go
++++ b/simulation_1.go
+@@ -613,29 +613,32 @@
+ 			ca3 := ss.Net.LayerByName("CA3").(leabra.LeabraLayer).AsLeabra()
+ 
+-			f1.UnitVals(&f1CycAct, "Act")
+-			f1CycActs = append(f1CycActs, f1CycAct)
+-			f2.UnitVals(&f2CycAct, "Act")
+-			f2CycActs = append(f2CycActs, f2CycAct)
+-			f3.UnitVals(&f3CycAct, "Act")
+-			f3CycActs = append(f3CycActs, f3CycAct)
+-			f4.UnitVals(&f4CycAct, "Act")
+-			f4CycActs = append(f4CycActs, f4CycAct)
+-			f5.UnitVals(&f5CycAct, "Act")
+-			f5CycActs = append(f5CycActs, f5CycAct)
+-			classname.UnitVals(&classCycAct, "Act")
+-			classCycActs = append(classCycActs, classCycAct)
+-			codename.UnitVals(&codeCycAct, "Act")
+-			codeCycActs = append(codeCycActs, codeCycAct)
+-
+-			pca1.UnitVals(&pca1CycAct, "Act")
+-			pca1CycActs = append(pca1CycActs, pca1CycAct)
+-			dca1.UnitVals(&dca1CycAct, "Act")
+-			dca1CycActs = append(dca1CycActs, dca1CycAct)
+-			ctx.UnitVals(&ctxCycAct, "Act")
+-			ctxCycActs = append(ctxCycActs, ctxCycAct)
+-			dg.UnitVals(&dgCycAct, "Act")
+-			dgCycActs = append(dgCycActs, dgCycAct)
+-			ca3.UnitVals(&ca3CycAct, "Act")
+-			ca3CycActs = append(ca3CycActs, ca3CycAct)
++			// [repro-patch] 仅当需要写激活文件时才逐周期记录（默认关闭以加速）
++			if ss.TstWrtOut {
++				f1.UnitVals(&f1CycAct, "Act")
++				f1CycActs = append(f1CycActs, f1CycAct)
++				f2.UnitVals(&f2CycAct, "Act")
++				f2CycActs = append(f2CycActs, f2CycAct)
++				f3.UnitVals(&f3CycAct, "Act")
++				f3CycActs = append(f3CycActs, f3CycAct)
++				f4.UnitVals(&f4CycAct, "Act")
++				f4CycActs = append(f4CycActs, f4CycAct)
++				f5.UnitVals(&f5CycAct, "Act")
++				f5CycActs = append(f5CycActs, f5CycAct)
++				classname.UnitVals(&classCycAct, "Act")
++				classCycActs = append(classCycActs, classCycAct)
++				codename.UnitVals(&codeCycAct, "Act")
++				codeCycActs = append(codeCycActs, codeCycAct)
++
++				pca1.UnitVals(&pca1CycAct, "Act")
++				pca1CycActs = append(pca1CycActs, pca1CycAct)
++				dca1.UnitVals(&dca1CycAct, "Act")
++				dca1CycActs = append(dca1CycActs, dca1CycAct)
++				ctx.UnitVals(&ctxCycAct, "Act")
++				ctxCycActs = append(ctxCycActs, ctxCycAct)
++				dg.UnitVals(&dgCycAct, "Act")
++				dgCycActs = append(dgCycActs, dgCycAct)
++				ca3.UnitVals(&ca3CycAct, "Act")
++				ca3CycActs = append(ca3CycActs, ca3CycAct)
++			}
+ 
+ 		}
+@@ -1559,4 +1562,6 @@
+ // RunEnd is called at the end of a run -- save weights, record final log, etc here
+ func (ss *Sim) RunEnd() {
++	// [repro-patch] 只读：标记一次初始化结束
++	fmt.Printf("RUNEND,run=%d,seed=%d\n", ss.TrainEnv.Run.Cur, ss.RndSeed)
+ 	if ss.SaveWts {
+ 		fnm := ss.WeightsFileName()
+@@ -2326,4 +2331,8 @@
+ 	}
+ 
++	// [repro-patch] 只读进度打印：每个训练 epoch 一行
++	fmt.Printf("TRAIN,run=%d,epoch=%d,sh=%.4f,un=%.4f\n",
++		ss.TrainEnv.Run.Cur, epc, ss.EpcShPctCor, ss.EpcUnPctCor)
++
+ }
+ 
+@@ -2522,4 +2531,8 @@
+ 	// note: essential to use Go version of update when called from another goroutine
+ 	ss.TstEpcPlot.GoUpdate()
++
++	// [repro-patch] 只读结果打印：每个测试 epoch 一行，final=true 表示睡眠后的测试
++	fmt.Printf("TEST,run=%d,epoch=%d,final=%t,sh=%.4f,un=%.4f\n",
++		ss.TrainEnv.Run.Cur, epc, ss.FinalTest, ss.EpcShPctCor, ss.EpcUnPctCor)
+ }
+ 

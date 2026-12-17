@@ -1,0 +1,8 @@
+{
+  "stop": "patience",
+  "epochs": 166,
+  "reset": 136,
+  "anchor": 0.8176298141479492,
+  "log_diff": 0.0,
+  "weight_diff": 0.0
+}

@@ -1,0 +1,4 @@
+Smoke passed. NumPy max |dh| 5.066395e-07 batch MSE 1.8897720575332642
+archive 7 max |dh| 0.0
+archive 8 max |dh| 0.0
+archive 9 max |dh| 0.0

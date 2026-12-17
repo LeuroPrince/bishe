@@ -1,0 +1,70 @@
+{
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "brainpy": "2.9.0",
+    "brainstate": "0.6.1",
+    "jax": "0.12.0.1",
+    "jaxlib": "0.12.0.1",
+    "numpy": "2.4.4",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.9"
+  },
+  "devices": "[CpuDevice(id=0)]",
+  "dt_ms": 20,
+  "tau_ms": 100,
+  "enc_steps": 40,
+  "delay_steps": 40,
+  "read_steps": 5,
+  "windows": {
+    "E1": [
+      0,
+      10
+    ],
+    "E2": [
+      30,
+      40
+    ],
+    "D1": [
+      40,
+      50
+    ],
+    "D2": [
+      70,
+      80
+    ]
+  },
+  "delays_steps": [
+    10,
+    20,
+    30,
+    40
+  ],
+  "input_dim": 32,
+  "units": 64,
+  "classes": 4,
+  "batch": 64,
+  "epochs": 300,
+  "adam_lr": 0.003,
+  "dense": true,
+  "init_sd": {
+    "U": 0.17677669529663687,
+    "W": 0.1,
+    "V": 0.125
+  },
+  "bias_init": 0,
+  "ridge_alpha": 1.0,
+  "pilot_sha256": "7736cbb01df5746f977d4d0efb53185b124a45013e368bb4e42561d22fe6ad1f",
+  "source_sha256": "99a53b1bafc7ca640d40eb797ca0de597f231cd67d16f32371841701759f4e81",
+  "patience": 30,
+  "delta": 0.001,
+  "test_seed": 20261217,
+  "order_seed": 20261218,
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "reference": "20261216_142758_full"
+}

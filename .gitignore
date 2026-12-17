@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+mpl-cache/
+trial1/replayed/
+trial1/results/*
+!trial1/results/20261216_142723_smoke/
+!trial1/results/20261216_142758_full/
+!trial1/results/20261217_145334_extension/
+trial1/results/**/activity.npz
+trial1/results/**/data.npz
+trial1/results/**/orders.npy
+trial1/results/**/input.npz
+trial1/results/**/*matrices.npz
+trial1/results/**/last_adam.npz
+memory_m0_pilot.zip

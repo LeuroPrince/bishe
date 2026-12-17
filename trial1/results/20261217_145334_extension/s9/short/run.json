@@ -1,0 +1,11 @@
+{
+  "data_seed": 101,
+  "test_seed": 20261217,
+  "init_seed": 9,
+  "budget": "short",
+  "epochs": 25,
+  "best_epoch": 25,
+  "best_val": 0.9284267425537109,
+  "steps": 200,
+  "parameters": 8288
+}

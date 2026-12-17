@@ -1,0 +1,11 @@
+TRAIN,run=0,epoch=0,sh=NaN,un=1.0000
+TEST,run=0,epoch=0,final=false,sh=0.6410,un=0.1481
+TRAIN,run=0,epoch=1,sh=0.0000,un=0.4694
+TEST,run=0,epoch=1,final=false,sh=0.6795,un=0.2593
+TRAIN,run=0,epoch=2,sh=NaN,un=0.5400
+TEST,run=0,epoch=2,final=false,sh=0.6538,un=0.6667
+TRAIN,run=0,epoch=3,sh=NaN,un=0.8200
+TEST,run=0,epoch=3,final=false,sh=0.6923,un=0.7037
+TEST,run=0,epoch=3,final=false,sh=0.6923,un=0.7037
+TEST,run=0,epoch=3,final=true,sh=0.7179,un=0.6667
+RUNEND,run=0,seed=1794129630325331621

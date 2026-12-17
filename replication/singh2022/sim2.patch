@@ -1,0 +1,73 @@
+--- a/simulation_2.go
++++ b/simulation_2.go
+@@ -245,5 +245,5 @@
+ 	ss.TrialPerEpc = 10
+ 	ss.TstWrtOut = true         // true to output tst trl acts
+-	ss.SlpPatMatchWrtOut = true // true to output sleep pattern deecoding
++	ss.SlpPatMatchWrtOut = false // [repro-patch] 默认关闭逐周期输出 // true to output sleep pattern deecoding
+ 
+ 	ss.SlpCycLog = &etable.Table{}
+@@ -612,9 +612,12 @@
+ 				}
+ 			}
+-			var ctxCycAct []float32
+-
+-			ctx := ss.Net.LayerByName("CTX").(leabra.LeabraLayer).AsLeabra()
+-			ctx.UnitVals(&ctxCycAct, "Act")
+-			ctxCycActs = append(ctxCycActs, ctxCycAct)
++			// [repro-patch] 仅在需要输出时记录 CTX 激活
++			if ss.TstWrtOut {
++				var ctxCycAct []float32
++
++				ctx := ss.Net.LayerByName("CTX").(leabra.LeabraLayer).AsLeabra()
++				ctx.UnitVals(&ctxCycAct, "Act")
++				ctxCycActs = append(ctxCycActs, ctxCycAct)
++			}
+ 		}
+ 		ss.Net.QuarterFinal(&ss.Time)
+@@ -1072,4 +1075,5 @@
+ 	// Loop for the 30,000 cycle sleep trial
+ 	for cyc := 0; cyc < cycles; cyc++ { // 10000
++		ss.InhibOscil = true // [repro-patch] 睡眠期间启用抑制振荡（与 simulation_1 一致）
+ 
+ 		inp.SndPrjns.RecvName("CTX").(*hip.CHLPrjn).Learn.Lrate = 0.05
+@@ -1303,12 +1307,15 @@
+ 		minABA, minABB, ABAMatch, ABBMatch, minACA, minACC, ACAMatch, ACCMatch := ss.SatMatch(inpCycAct, outCycAct)
+ 
+-		writecyc := []string{}
+-
+-		writecyc = append(writecyc, fmt.Sprint(ss.TrainEnv.Run.Cur), fmt.Sprint(ss.TrainEnv.Epoch.Cur),
+-			fmt.Sprint(ss.SleepCounter), fmt.Sprint(ss.PlusPhase), fmt.Sprint(ss.MinusPhase), fmt.Sprint(minABA),
+-			fmt.Sprint(ABAMatch), fmt.Sprint(minABB), fmt.Sprint(ABBMatch), fmt.Sprint(minACA), fmt.Sprint(ACAMatch),
+-			fmt.Sprint(minACC), fmt.Sprint(ACCMatch), fmt.Sprint(ss.SlpTrls))
+-
+-		writeout = append(writeout, writecyc)
++		// [repro-patch] 仅在需要输出时才拼接逐周期字符串
++		if ss.SlpPatMatchWrtOut {
++			writecyc := []string{}
++
++			writecyc = append(writecyc, fmt.Sprint(ss.TrainEnv.Run.Cur), fmt.Sprint(ss.TrainEnv.Epoch.Cur),
++				fmt.Sprint(ss.SleepCounter), fmt.Sprint(ss.PlusPhase), fmt.Sprint(ss.MinusPhase), fmt.Sprint(minABA),
++				fmt.Sprint(ABAMatch), fmt.Sprint(minABB), fmt.Sprint(ABBMatch), fmt.Sprint(minACA), fmt.Sprint(ACAMatch),
++				fmt.Sprint(minACC), fmt.Sprint(ACCMatch), fmt.Sprint(ss.SlpTrls))
++
++			writeout = append(writeout, writecyc)
++		}
+ 
+ 		outFmctx := ctx.SndPrjns.RecvName("Output").(*hip.CHLPrjn)
+@@ -1563,4 +1570,6 @@
+ // RunEnd is called at the end of a run -- save weights, record final log, etc here
+ func (ss *Sim) RunEnd() {
++	// [repro-patch] 只读：标记一次初始化结束
++	fmt.Printf("RUNEND,run=%d,seed=%d\n", ss.TrainEnv.Run.Cur, ss.RndSeed)
+ 
+ 	if ss.SaveWts {
+@@ -2370,4 +2379,8 @@
+ 	// note: essential to use Go version of update when called from another goroutine
+ 	ss.TstEpcPlot.GoUpdate()
++
++	// [repro-patch] 只读结果打印：AB=Env1(旧), AC=Env2(新)
++	fmt.Printf("TEST,run=%d,epoch=%d,stage=%s,blk=%d,ab=%.4f,ac=%.4f\n",
++		ss.TrainEnv.Run.Cur, epc, ss.SleepStage, ss.SleepCounter, ss.TestABCor, ss.TestACCor)
+ }
+ 

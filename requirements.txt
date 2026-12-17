@@ -1,0 +1,9 @@
+# Observed CPython 3.13.5, Windows x64 CPU versions.
+brainpy==2.9.0
+brainstate==0.6.1
+jax==0.12.0.1
+jaxlib==0.12.0.1
+numpy==2.4.4
+scipy==1.15.3
+scikit-learn==1.6.1
+matplotlib==3.10.9

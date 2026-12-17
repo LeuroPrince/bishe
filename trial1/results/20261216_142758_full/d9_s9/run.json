@@ -1,0 +1,9 @@
+{
+  "data_seed": 9,
+  "init_seed": 9,
+  "best_epoch": 25,
+  "best_val": 0.8898494839668274,
+  "steps": 200,
+  "parameters": 8288,
+  "seconds": 2.2902369999937946
+}

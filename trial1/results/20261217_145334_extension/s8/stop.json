@@ -1,0 +1,8 @@
+{
+  "stop": "limit",
+  "epochs": 300,
+  "reset": 295,
+  "anchor": 0.7249028086662292,
+  "log_diff": 0.0,
+  "weight_diff": 0.0
+}

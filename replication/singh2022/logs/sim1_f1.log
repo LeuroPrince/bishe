@@ -1,0 +1,9 @@
+TRAIN,run=0,epoch=0,sh=1.0000,un=1.0000
+TEST,run=0,epoch=0,final=false,sh=0.5513,un=0.2593
+TRAIN,run=0,epoch=1,sh=0.0000,un=0.4694
+TEST,run=0,epoch=1,final=false,sh=0.7179,un=0.5556
+TRAIN,run=0,epoch=2,sh=NaN,un=0.8000
+TEST,run=0,epoch=2,final=false,sh=0.7564,un=0.6296
+TRAIN,run=0,epoch=3,sh=1.0000,un=0.8776
+TEST,run=0,epoch=3,final=false,sh=0.8205,un=0.8148
+TEST,run=0,epoch=3,final=false,sh=0.8205,un=0.8148

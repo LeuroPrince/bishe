@@ -1,0 +1,67 @@
+{
+  "seed": 8,
+  "jax": "0.9.0.1",
+  "device": "TFRT_CPU_0",
+  "input_dim": 32,
+  "hidden_dim": 64,
+  "classes": 4,
+  "dt_ms": 20.0,
+  "tau_ms": 100.0,
+  "encoding_ms": 800.0,
+  "delay_ms": 800.0,
+  "train_val_test_items": [
+    512,
+    128,
+    256
+  ],
+  "epochs": 25,
+  "best_validation_epoch": 25,
+  "best_validation_mse": 0.8799461722373962,
+  "test_final_window_mse": 0.8904461860656738,
+  "test_mean_prediction_mse": 0.8884294629096985,
+  "train_mean_baseline_mse": 1.9901466369628906,
+  "oracle_category_prototype_mse": 0.9906749129295349,
+  "same_category_2AFC": 0.734375,
+  "input_probe_R2": {
+    "category": 0.912507951259613,
+    "conditional_residual": 0.994239091873169
+  },
+  "window_probes": {
+    "early_encoding": {
+      "category_R2": 0.9262677431106567,
+      "conditional_residual_R2": 0.7242112159729004
+    },
+    "late_encoding": {
+      "category_R2": 0.9243616461753845,
+      "conditional_residual_R2": 0.6127896904945374
+    },
+    "early_delay": {
+      "category_R2": 0.9394522905349731,
+      "conditional_residual_R2": 0.5624918937683105
+    },
+    "late_delay": {
+      "category_R2": 0.9725840091705322,
+      "conditional_residual_R2": 0.09430891275405884
+    }
+  },
+  "untrained_diagnostic_window_probes": {
+    "early_encoding": {
+      "category_R2": 0.9120498895645142,
+      "conditional_residual_R2": 0.8264470100402832
+    },
+    "late_encoding": {
+      "category_R2": 0.9089082479476929,
+      "conditional_residual_R2": 0.7941999435424805
+    },
+    "early_delay": {
+      "category_R2": 0.9088360667228699,
+      "conditional_residual_R2": 0.7847175598144531
+    },
+    "late_delay": {
+      "category_R2": 0.8353273868560791,
+      "conditional_residual_R2": 0.4393281936645508
+    }
+  },
+  "early_late_encoding_RDM_spearman": 0.984624051232044,
+  "seconds_before_plot": 4.575849175000002
+}
